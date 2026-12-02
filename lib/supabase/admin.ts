@@ -7,7 +7,7 @@ import type { Database } from "./database.types.ts";
 // secret key instead, which bypasses row-level security. That makes whoever
 // calls the pipeline responsible for having checked, through the user's own
 // client, that the user may act on the analysis. Reads for the interface never
-// go through here.
+// go through here; the only read is the keep-alive's, which returns nothing.
 export function createAdminClient() {
   return createClient<Database>(env.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SECRET_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
