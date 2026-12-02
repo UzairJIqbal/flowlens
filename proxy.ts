@@ -12,6 +12,8 @@ const isPublicRoute = createRouteMatcher([
   "/api/agent/(.*)",
   // Coding agents carry an access key, checked the same way.
   "/api/mcp",
+  // The database keep-alive cron. Its key is checked in the handler.
+  "/api/keepalive",
   // For crawlers, which never sign in.
   "/robots.txt",
   "/sitemap.xml",
