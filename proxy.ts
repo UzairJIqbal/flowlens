@@ -14,6 +14,10 @@ const isPublicRoute = createRouteMatcher([
   "/api/mcp",
   // The database keep-alive cron. Its key is checked in the handler.
   "/api/keepalive",
+  // For crawlers, which never sign in.
+  "/robots.txt",
+  "/sitemap.xml",
+  "/llms.txt",
 ]);
 const isSetupRoute = createRouteMatcher(["/setup"]);
 const isLanding = createRouteMatcher(["/"]);
